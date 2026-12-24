@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة حكام وملوك المملكة العربية السعودية</title>
+    <!-- استدعاء Tailwind CSS للتنسيق المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط جوجل العربية (Amiri للعناوين، Tajawal للنصوص) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FAF7F2',
+                        parchmentDark: '#EFEAE0',
+                        saudiGreen: '#006C35',
+                        saudiDeep: '#0A3B24',
+                        saudiMid: '#145336',
+                        goldRich: '#C59B27',
+                        goldLight: '#E9D8A6',
+                        inkDark: '#1E293B',
+                    },
+                    fontFamily: {
+                        amiri: ['"Amiri"', 'serif'],
+                        tajawal: ['"Tajawal"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF7F2;
+            color: #1E293B;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* زخرفة ملكية هادئة للهيدر */
+        .royal-pattern {
+            background-color: #0A3B24;
+            background-image:
+                radial-gradient(rgba(197, 155, 39, 0.18) 1px, transparent 1px),
+                radial-gradient(rgba(0, 108, 53, 0.45) 1.5px, #0A3B24 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* إطار ذهبي أنيق للبطاقات */
+        .heritage-border {
+            border: 1px solid rgba(197, 155, 39, 0.35);
+            box-shadow: 0 4px 20px -2px rgba(10, 59, 36, 0.06);
+        }
+
+        .heritage-border:hover {
+            border-color: #C59B27;
+            box-shadow: 0 12px 28px -6px rgba(10, 59, 36, 0.14);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #145336;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0A3B24;
+        }
+
+        /* حركات الانتقال الناعمة */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-goldRich selection:text-white">
+
+    <!-- إشعار منبثق (Toast Notification) بديل عن alert -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-saudiDeep text-white px-6 py-3 rounded-full shadow-xl border border-goldRich/60 flex items-center gap-2 transition-all duration-300">
+        <svg class="w-5 h-5 text-goldRich" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-message" class="text-sm font-medium">تم النسخ بنجاح</span>
+    </div>
+
+    <!-- الترويسة الملكية الرئيسية (Header) -->
+    <header class="royal-pattern text-white relative border-b-4 border-goldRich shadow-lg">
+        <!-- توقيع العلالي للبرمجة في أعلى يسار الصفحة -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-saudiDeep/90 border border-goldRich/60 shadow-sm backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-goldRich animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-bold text-goldLight tracking-wide">العلالي للبرمجة</span>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- العنوان والشعار -->
+                <div class="text-center md:text-right">
+                    <div class="inline-flex flex-wrap justify-center md:justify-start items-center gap-2 px-3.5 py-1 rounded-full bg-saudiMid/80 border border-goldRich/40 text-goldLight text-xs sm:text-sm mb-3">
+                        <span>الدولة السعودية الأولى</span>
+                        <span>•</span>
+                        <span>الثانية</span>
+                        <span>•</span>
+                        <span>المملكة العربية السعودية</span>
+                    </div>
+                    <h1 class="font-amiri text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-wide leading-tight">
+                        موسوعة حكام وملوك <span class="text-goldRich">المملكة العربية السعودية</span>
+                    </h1>
+                    <p class="mt-2.5 text-emerald-100/95 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        توثيق تاريخي متكامل لمسيرة ثلاثة قرون من المجد والعز والتوحيد، بدءاً من تأسيس الدرعية عام 1139هـ وصولاً إلى العهد الزاهر بقيادة خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز حفظه الله.
+                    </p>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <div class="bg-saudiDeep/90 backdrop-blur-sm border border-goldRich/40 rounded-2xl px-4 py-3 text-center min-w-[95px] shadow-md">
+                        <div id="stat-rulers" class="font-amiri text-2xl sm:text-3xl font-bold text-goldRich">16</div>
+                        <div class="text-xs text-emerald-100">حاكماً وملكاً</div>
+                    </div>
+                    <div class="bg-saudiDeep/90 backdrop-blur-sm border border-goldRich/40 rounded-2xl px-4 py-3 text-center min-w-[95px] shadow-md">
+                        <div id="stat-timeline" class="font-amiri text-2xl sm:text-3xl font-bold text-goldRich">10</div>
+                        <div class="text-xs text-emerald-100">محطات تاريخية</div>
+                    </div>
+                    <div class="bg-saudiDeep/90 backdrop-blur-sm border border-goldRich/40 rounded-2xl px-4 py-3 text-center min-w-[95px] shadow-md">
+                        <div id="stat-quotes" class="font-amiri text-2xl sm:text-3xl font-bold text-goldRich">8</div>
+                        <div class="text-xs text-emerald-100">روائع الأقوال</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الرئيسي (Navigation Tabs) -->
+    <nav class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-goldRich/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3 gap-2 overflow-x-auto">
+                <div class="flex items-center gap-2 sm:gap-3 mx-auto md:mx-0">
+                    <button onclick="switchTab('rulers')" id="tab-rulers" class="nav-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all whitespace-nowrap bg-saudiDeep text-white shadow-md">
+                        <svg class="w-5 h-5 text-goldRich" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <span>بطاقات الحكام والملوك</span>
+                    </button>
+
+                    <button onclick="switchTab('timeline')" id="tab-timeline" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all whitespace-nowrap bg-white text-inkDark hover:bg-parchmentDark border border-goldRich/25">
+                        <svg class="w-5 h-5 text-saudiMid" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>الخط الزمني والأحداث</span>
+                    </button>
+
+                    <button onclick="switchTab('quotes')" id="tab-quotes" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all whitespace-nowrap bg-white text-inkDark hover:bg-parchmentDark border border-goldRich/25">
+                        <svg class="w-5 h-5 text-saudiMid" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                        <span>من روائع أقوالهم</span>
+                    </button>
+
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all whitespace-nowrap bg-white text-inkDark hover:bg-parchmentDark border border-goldRich/25">
+                        <svg class="w-5 h-5 text-saudiMid" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        <span>اختبر معلوماتك</span>
+                    </button>
+                </div>
+
+                <!-- زر إضافة معلومة / حاكم -->
+                <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-goldRich/15 text-saudiDeep hover:bg-goldRich hover:text-white border border-goldRich/50 transition-all whitespace-nowrap">
+                    <span>+ إضافة معلومة / حاكم</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي (Main Content) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================== -->
+        <!-- القسم الأول: بطاقات الحكام والملوك (Rulers) -->
+        <!-- ========================================== -->
+        <section id="section-rulers" class="fade-in">
+            <!-- شريط البحث والتصفية -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 heritage-border mb-8 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- حقل البحث -->
+                <div class="relative w-full lg:w-96">
+                    <input type="text" id="search-ruler" oninput="filterRulers()" placeholder="ابحث بالاسم أو اللقب أو الحقبة (مثل: المؤسس، الدرعية)..." class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-parchment border border-goldRich/30 focus:outline-none focus:border-saudiDeep text-sm">
+                    <svg class="w-5 h-5 text-saudiMid absolute right-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+
+                <!-- أزرار التصنيف -->
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-center lg:justify-end">
+                    <button onclick="setRulerFilter('all')" id="filter-ruler-all" class="ruler-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-saudiDeep text-white transition-all shadow-sm">الكل (16)</button>
+                    <button onclick="setRulerFilter('first')" id="filter-ruler-first" class="ruler-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-inkDark hover:bg-parchmentDark transition-all border border-goldRich/20">الدولة السعودية الأولى (4)</button>
+                    <button onclick="setRulerFilter('second')" id="filter-ruler-second" class="ruler-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-inkDark hover:bg-parchmentDark transition-all border border-goldRich/20">الدولة السعودية الثانية (5)</button>
+                    <button onclick="setRulerFilter('third')" id="filter-ruler-third" class="ruler-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-inkDark hover:bg-parchmentDark transition-all border border-goldRich/20">المملكة العربية السعودية (7)</button>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الحكام والملوك -->
+            <div id="rulers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات برمجياً عبر JS -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثاني: الخط الزمني والأحداث التاريخية -->
+        <!-- ========================================== -->
+        <section id="section-timeline" class="hidden fade-in">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-saudiDeep">الخط الزمني للمحطات الفاصلة</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">رحلة تاريخية عبر أهم الأحداث التي شكلت أمجاد الدول السعودية الثلاث وصولاً إلى رؤية المملكة 2030.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative">
+                <!-- الخط العمودي الذهبي -->
+                <div class="absolute right-4 sm:right-1/2 sm:translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-saudiDeep via-goldRich to-saudiDeep rounded-full"></div>
+
+                <div id="timeline-container" class="space-y-8">
+                    <!-- يتم توليد الخط الزمني برمجياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثالث: من روائع أقوالهم -->
+        <!-- ========================================== -->
+        <section id="section-quotes" class="hidden fade-in">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-saudiDeep">من روائع أقوال القادة والملوك</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">كلمات تاريخية خالدة تجسد الحكمة، والحزم، ومحبة الوطن، وخدمة الحرمين الشريفين.</p>
+            </div>
+
+            <div id="quotes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- يتم توليد الأقوال برمجياً -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الرابع: اختبر معلوماتك (المسابقة التفاعلية) -->
+        <!-- ========================================== -->
+        <section id="section-quiz" class="hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 heritage-border shadow-md">
+                    <!-- رأس الاختبار -->
+                    <div id="quiz-header" class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-goldRich/25">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-goldRich">اختبار التاريخ الوطني</span>
+                            <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-saudiDeep">مسابقة حكام وملوك السعودية</h2>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="bg-parchment px-4 py-2 rounded-xl border border-goldRich/30 text-center">
+                                <span class="text-xs text-slate-500 block">السؤال</span>
+                                <span id="quiz-progress-text" class="font-bold text-saudiDeep">1 / 10</span>
+                            </div>
+                            <div class="bg-saudiDeep text-white px-4 py-2 rounded-xl text-center">
+                                <span class="text-xs text-emerald-200 block">النقاط</span>
+                                <span id="quiz-score-text" class="font-bold text-goldRich">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- منطقة السؤال -->
+                    <div id="quiz-body">
+                        <h3 id="quiz-question" class="font-amiri text-xl sm:text-2xl font-bold text-inkDark leading-relaxed mb-6">
+                            جاري تحميل السؤال...
+                        </h3>
+
+                        <!-- الخيارات -->
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- تتولد برمجياً -->
+                        </div>
+
+                        <!-- الشرح الفوري -->
+                        <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl border text-sm leading-relaxed"></div>
+
+                        <!-- زر التالي -->
+                        <div class="mt-6 flex justify-end">
+                            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-saudiDeep hover:bg-saudiMid text-white font-bold shadow-md transition-all flex items-center gap-2">
+                                <span>السؤال التالي</span>
+                                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- النتيجة النهائية -->
+                    <div id="quiz-result" class="hidden text-center py-8">
+                        <div class="w-20 h-20 mx-auto bg-goldRich/20 text-goldRich rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h3 class="font-amiri text-3xl font-bold text-saudiDeep mb-2">أحسنت! أتممت المسابقة</h3>
+                        <p id="quiz-result-message" class="text-slate-600 mb-6">نتيجتك النهائية في موسوعة حكام وملوك المملكة:</p>
+                        <div class="inline-block bg-parchment border-2 border-goldRich rounded-2xl px-8 py-4 mb-8">
+                            <span id="final-score" class="font-amiri text-4xl font-bold text-saudiDeep">10 / 10</span>
+                        </div>
+                        <div>
+                            <button onclick="initQuiz()" class="px-8 py-3 rounded-xl bg-saudiDeep hover:bg-saudiMid text-white font-bold shadow-lg transition-all">
+                                إعادة الاختبار بأسئلة مرتبة عشوائياً
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- النافذة المنبثقة للسيرة المفصلة (Ruler Modal) -->
+    <!-- ========================================== -->
+    <div id="ruler-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-parchment w-full max-w-2xl rounded-3xl shadow-2xl border-2 border-goldRich overflow-hidden my-8 fade-in">
+            <!-- رأس النافذة -->
+            <div class="royal-pattern p-6 text-white relative">
+                <button onclick="closeModal('ruler-modal')" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition-all" aria-label="إغلاق">
+                    ✕
+                </button>
+                <span id="modal-era-badge" class="inline-block px-3 py-1 rounded-full bg-goldRich text-saudiDeep text-xs font-bold mb-2">الحقبة</span>
+                <h2 id="modal-name" class="font-amiri text-3xl font-bold text-white">اسم الحاكم</h2>
+                <p id="modal-title" class="text-goldLight text-sm font-medium mt-1">اللقب</p>
+            </div>
+
+            <!-- جسم النافذة -->
+            <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+                <!-- شبكة البيانات السريعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white p-3 rounded-xl border border-goldRich/25">
+                        <span class="text-xs text-slate-500 block">الميلاد</span>
+                        <span id="modal-birth" class="font-bold text-xs sm:text-sm text-saudiDeep">-</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-goldRich/25">
+                        <span class="text-xs text-slate-500 block">الوفاة</span>
+                        <span id="modal-death" class="font-bold text-xs sm:text-sm text-saudiDeep">-</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-goldRich/25">
+                        <span class="text-xs text-slate-500 block">فترة الحكم</span>
+                        <span id="modal-reign" class="font-bold text-xs sm:text-sm text-goldRich">-</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-goldRich/25">
+                        <span class="text-xs text-slate-500 block">العاصمة</span>
+                        <span id="modal-capital" class="font-bold text-xs sm:text-sm text-saudiDeep">-</span>
+                    </div>
+                </div>
+
+                <!-- السيرة والمنجزات -->
+                <div>
+                    <h4 class="font-amiri text-xl font-bold text-saudiDeep mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-goldRich"></span>
+                        <span>أبرز الأحداث والمنجزات التاريخية</span>
+                    </h4>
+                    <p id="modal-achievements" class="text-slate-700 text-sm sm:text-base leading-relaxed bg-white p-4 rounded-2xl border border-goldRich/20"></p>
+                </div>
+
+                <!-- السمات القيادية -->
+                <div>
+                    <h4 class="font-amiri text-xl font-bold text-saudiDeep mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-goldRich"></span>
+                        <span>أبرز السمات القيادية</span>
+                    </h4>
+                    <p id="modal-traits" class="text-slate-700 text-sm leading-relaxed bg-white p-4 rounded-2xl border border-goldRich/20"></p>
+                </div>
+            </div>
+
+            <!-- تذييل النافذة -->
+            <div class="bg-parchmentDark px-6 py-4 flex justify-end border-t border-goldRich/25">
+                <button onclick="closeModal('ruler-modal')" class="px-6 py-2 rounded-xl bg-saudiDeep text-white font-bold text-sm hover:bg-saudiMid transition-all">
+                    إغلاق البطاقة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- نافذة إضافة معلومة / حاكم جديد -->
+    <!-- ========================================== -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-parchment w-full max-w-lg rounded-3xl shadow-2xl border-2 border-goldRich overflow-hidden fade-in">
+            <div class="bg-saudiDeep p-5 text-white flex justify-between items-center">
+                <h3 class="font-amiri text-2xl font-bold">إضافة حاكم أو معلومة جديدة</h3>
+                <button onclick="closeModal('add-modal')" class="text-white/80 hover:text-white">✕</button>
+            </div>
+            <form onsubmit="handleAddRuler(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-saudiDeep mb-1">اسم الحاكم / الشخصية *</label>
+                    <input type="text" id="new-name" required placeholder="مثال: الأمير محمد بن سلمان" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldRich/30 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-saudiDeep mb-1">اللقب *</label>
+                        <input type="text" id="new-title" required placeholder="مثال: ولي العهد رئيس مجلس الوزراء" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldRich/30 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-saudiDeep mb-1">الحقبة *</label>
+                        <select id="new-era" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldRich/30 text-sm">
+                            <option value="third">المملكة العربية السعودية</option>
+                            <option value="second">الدولة السعودية الثانية</option>
+                            <option value="first">الدولة السعودية الأولى</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-saudiDeep mb-1">الفترة الزمنية</label>
+                        <input type="text" id="new-reign" placeholder="مثال: 1438 هـ - حتى اليوم" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldRich/30 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-saudiDeep mb-1">العاصمة</label>
+                        <input type="text" id="new-capital" placeholder="الرياض" value="الرياض" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldRich/30 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-saudiDeep mb-1">أبرز الإنجازات والمعلومات *</label>
+                    <textarea id="new-achievements" required rows="3" placeholder="اكتب أبرز المنجزات التاريخية..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldRich/30 text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('add-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm font-bold">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-saudiDeep text-white text-sm font-bold hover:bg-saudiMid">حفظ وإضافة للموسوعة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-full bg-saudiDeep hover:bg-goldRich text-white shadow-xl border border-goldRich/60 flex items-center justify-center transition-all" aria-label="العودة للأعلى">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-saudiDeep text-emerald-100 border-t-4 border-goldRich mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
+                <div>
+                    <h4 class="font-amiri text-xl font-bold text-white">موسوعة حكام وملوك المملكة العربية السعودية</h4>
+                    <p class="text-xs text-emerald-200/80 mt-1">توثيق مسيرة الدول السعودية الثلاث — عراقة الماضي وأمجاد الحاضر</p>
+                </div>
+                <div class="bg-saudiMid/50 border border-goldRich/40 rounded-2xl px-5 py-2.5 text-xs sm:text-sm">
+                    <span class="text-goldLight font-bold">تصميم وتطوير:</span>
+                    <span class="text-white font-bold">العلالي للبرمجة</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- البيانات والمنطق البرمجي (JavaScript) -->
+    <!-- ========================================== -->
+    <script>
+        // 1. قاعدة بيانات حكام الدول السعودية الثلاث
+        let rulersData = [
+            // الدولة السعودية الأولى
+            {
+                id: 1,
+                name: "الإمام محمد بن سعود",
+                fullName: "الإمام محمد بن سعود بن محمد آل مقرن",
+                title: "مؤسس الدولة السعودية الأولى",
+                era: "first",
+                eraLabel: "الدولة السعودية الأولى",
+                reign: "1139 - 1179 هـ / 1727 - 1765 م",
+                birth: "1090 هـ / 1679 م",
+                death: "1179 هـ / 1765 م",
+                capital: "الدرعية",
+                summary: "تولى إمارة الدرعية عام 1139هـ وأسس الدولة السعودية الأولى، وأبرم ميثاق الدرعية التاريخي عام 1157هـ لنشر الأمن والتوحيد.",
+                achievements: "تأسيس إمارة الدرعية وتحويلها من بلد صغيرة إلى دولة قوية مستقلة، وإبرام ميثاق الدرعية مع الشيخ محمد بن عبدالوهاب عام 1157هـ / 1744م، وبناء حي الطريف وسور الدرعية، وتوحيد معظم بلدان العارض واليمامة، وتأمين طرق الحج والتجارة.",
+                traits: "الحكمة، وبعد النظر، والعدل، والورع، والتخطيط الإداري والعسكري المتقن، والقدرة على بناء التحالفات القائمة على المصلحة العامة."
+            },
+            {
+                id: 2,
+                name: "الإمام عبدالعزيز بن محمد",
+                fullName: "الإمام عبدالعزيز بن محمد بن سعود آل سعود",
+                title: "ثاني أئمة الدولة السعودية الأولى",
+                era: "first",
+                eraLabel: "الدولة السعودية الأولى",
+                reign: "1179 - 1218 هـ / 1765 - 1803 م",
+                birth: "1132 هـ / 1720 م",
+                death: "1218 هـ / 1803 م",
+                capital: "الدرعية",
+                summary: "وسع نفوذ الدولة السعودية الأولى لتشمل نجد والأحساء وأجزاء واسعة من الحجاز وعسير، واهتم بالعلم والأمن.",
+                achievements: "توسيع حدود الدولة لتضم الرياض والأحساء والقصيم والخرج، وتوحيد شبه الجزيرة العربية تحت راية واحدة لأول مرة منذ قرون، ونشر الأمن حتى صار الراكب يسافر وحده لا يخشى إلا الله، ورعاية العلماء وطلبة العلم.",
+                traits: "الحزم في الحق، والزهد، والتواضع، والشجاعة الفائقة في الميدان، والحرص على إقامة العدل وتفقد الرعية."
+            },
+            {
+                id: 3,
+                name: "الإمام سعود بن عبدالعزيز (الكبير)",
+                fullName: "الإمام سعود بن عبدالعزيز بن محمد آل سعود",
+                title: "العصر الذهبي للدولة الأولى",
+                era: "first",
+                eraLabel: "الدولة السعودية الأولى",
+                reign: "1218 - 1229 هـ / 1803 - 1814 م",
+                birth: "1162 هـ / 1748 م",
+                death: "1229 هـ / 1814 م",
+                capital: "الدرعية",
+                summary: "بلغت الدولة السعودية الأولى في عهده أقصى اتساع لها لتشمل معظم شبه الجزيرة العربية والحرمين الشريفين.",
+                achievements: "ضم مكة المكرمة والمدينة المنورة وكسوة الكعبة المشرفة بأجود الحرير، وتأمين قوافل الحج وتنظيم شؤونه، واتساع حدود الدولة إلى أطراف الشام والعراق وعمان واليمن، وازدهار الدرعية كمركز علمي وتجاري عظيم.",
+                traits: "القوة القيادية، والفصاحة، والكرم الحاتمي، والحنكة السياسية، والشغف بالعلم ومجالسة العلماء."
+            },
+            {
+                id: 4,
+                name: "الإمام عبدالله بن سعود",
+                fullName: "الإمام عبدالله بن سعود بن عبدالعزيز آل سعود",
+                title: "آخر أئمة الدولة السعودية الأولى",
+                era: "first",
+                eraLabel: "الدولة السعودية الأولى",
+                reign: "1229 - 1233 هـ / 1814 - 1818 م",
+                birth: "غير محدد بدقة",
+                death: "1234 هـ / 1818 م",
+                capital: "الدرعية",
+                summary: "دافع ببسالة عن الدرعية وأهلها أمام الحملات العسكرية العثمانية الضخمة حتى سلّم نفسه لحقن دماء أهلها.",
+                achievements: "قيادة المقاومة البطولية للدفاع عن الدرعية وأهالي نجد طيلة سنوات طويلة رغم عدم تكافؤ العدد والعدة، وتضحيته بنفسه لتأمين سلامة أهالي الدرعية بعد حصار قاسٍ استمر ستة أشهر.",
+                traits: "الشجاعة، والإيثار، والثبات على المبدأ، والتضحية من أجل شعبه ووطنه."
+            },
+
+            // الدولة السعودية الثانية
+            {
+                id: 5,
+                name: "الإمام تركي بن عبدالله",
+                fullName: "الإمام تركي بن عبدالله بن محمد آل سعود",
+                title: "مؤسس الدولة السعودية الثانية",
+                era: "second",
+                eraLabel: "الدولة السعودية الثانية",
+                reign: "1240 - 1249 هـ / 1824 - 1834 م",
+                birth: "1183 هـ / 1769 م",
+                death: "1249 هـ / 1834 م",
+                capital: "الرياض",
+                summary: "أعاد تأسيس الدولة السعودية بعد سقوط الدرعية بست سنوات فقط، واتخذ من مدينة الرياض عاصمة جديدة للدولة.",
+                achievements: "إخراج الحاميات المعتدية من نجد، وإعلان تأسيس الدولة السعودية الثانية عام 1240هـ / 1824م، واختيار الرياض عاصمة، وبناء قصر الحكم وجامع الإمام تركي، وإعادة توحيد أجزاء كبيرة من نجد والأحساء.",
+                traits: "الإصرار والعزيمة التي لا تلين، والذكاء العسكري، والعدل، والتمسك بالقيم العربية الأصيلة."
+            },
+            {
+                id: 6,
+                name: "الإمام فيصل بن تركي",
+                fullName: "الإمام فيصل بن تركي بن عبدالله آل سعود",
+                title: "موطد أركان الدولة الثانية",
+                era: "second",
+                eraLabel: "الدولة السعودية الثانية",
+                reign: "1250 - 1282 هـ (فترتان) / 1834 - 1865 م",
+                birth: "1202 هـ / 1788 م",
+                death: "1282 هـ / 1865 م",
+                capital: "الرياض",
+                summary: "حكم فترتين ونجح في استعادة الاستقرار وتوسيع نفوذ الدولة السعودية الثانية لتشمل نجد والأحساء وعسير وأجزاء من عمان.",
+                achievements: "توطيد الأمن والاستقرار في ربوع البلاد، وبناء التحالفات الدبلوماسية المتوازنة لحماية سيادة الدولة، والاهتمام بالقضاء والتعليم، وازدهار الزراعة والتجارة في الرياض والأحساء.",
+                traits: "الصبر، والدهاء السياسي، والحلم، والحزم، والوفاء للعهود."
+            },
+            {
+                id: 7,
+                name: "الإمام عبدالله بن فيصل",
+                fullName: "الإمام عبدالله بن فيصل بن تركي آل سعود",
+                title: "حامل راية الدولة الثانية",
+                era: "second",
+                eraLabel: "الدولة السعودية الثانية",
+                reign: "1282 - 1307 هـ (متقطعة) / 1865 - 1889 م",
+                birth: "1247 هـ / 1831 م",
+                death: "1307 هـ / 1889 م",
+                capital: "الرياض",
+                summary: "تولى الحكم خلفاً لوالده في ظروف إقليمية ودولية دقيقة، وحافظ على كيان الدولة وشرعيتها رغم التحديات.",
+                achievements: "مواصلة إدارة شؤون الدولة السعودية الثانية والحفاظ على عاصمتها الرياض، والوقوف في وجه التدخلات الخارجية، ورعاية العلم والقضاء الشرعي.",
+                traits: "الشجاعة، والتمسك بالحق، والاعتزاز بالكرامة الوطنية."
+            },
+            {
+                id: 8,
+                name: "الإمام سعود بن فيصل",
+                fullName: "الإمام سعود بن فيصل بن تركي آل سعود",
+                title: "من أئمة الدولة السعودية الثانية",
+                era: "second",
+                eraLabel: "الدولة السعودية الثانية",
+                reign: "1288 - 1291 هـ / 1871 - 1875 م",
+                birth: "غير محدد بدقة",
+                death: "1291 هـ / 1875 م",
+                capital: "الرياض",
+                summary: "تولى إمامة الدولة السعودية الثانية لفترة وجيزة في مرحلة اتسمت بالاضطرابات والصراعات الإقليمية.",
+                achievements: "العمل على توحيد الصف في الرياض ونجد، والحفاظ على التقاليد الإدارية والعسكرية لآل سعود.",
+                traits: "الإقدام، والفروسية، والهمة العالية."
+            },
+            {
+                id: 9,
+                name: "الإمام عبدالرحمن بن فيصل",
+                fullName: "الإمام عبدالرحمن بن فيصل بن تركي آل سعود",
+                title: "آخر أئمة الدولة السعودية الثانية ووالد المؤسس",
+                era: "second",
+                eraLabel: "الدولة السعودية الثانية",
+                reign: "1291 - 1293 هـ ثم 1307 - 1309 هـ / 1889 - 1891 م",
+                birth: "1267 هـ / 1850 م",
+                death: "1346 هـ / 1928 م",
+                capital: "الرياض",
+                summary: "حافظ على راية الشرعية لآل سعود وربى ابنه الملك عبدالعزيز على قيم القيادة والشجاعة ليعيد تأسيس الدولة.",
+                achievements: "حمل لواء الشرعية السعودية بعد انتهاء الدولة الثانية، وتنشئة ابنه الملك عبدالعزيز وتأهيله دينياً وعسكرياً وسياسياً، وتنازله له عن الإمارة بعد فتح الرياض عام 1319هـ تقديراً لكفاءته وحكمته.",
+                traits: "الورع، والحكمة، وبعد النظر، والتربية القيادية الصالحة."
+            },
+
+            // المملكة العربية السعودية (الدولة السعودية الثالثة)
+            {
+                id: 10,
+                name: "الملك عبدالعزيز بن عبدالرحمن آل سعود",
+                fullName: "جلالة الملك عبدالعزيز بن عبدالرحمن الفيصل آل سعود",
+                title: "مؤسس المملكة العربية السعودية وموحدها",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1319 - 1373 هـ / 1902 - 1953 م",
+                birth: "1293 هـ / 1876 م",
+                death: "1373 هـ / 1953 م",
+                capital: "الرياض",
+                summary: "بطل فتح الرياض عام 1319هـ وموحد المملكة العربية السعودية عام 1351هـ، وأرسى دعائم الدولة الحديثة والأمن والازدهار.",
+                achievements: "فتح الرياض في 5 شوال 1319هـ / 1902م، وتوحيد أرجاء البلاد تحت راية «المملكة العربية السعودية» في 23 سبتمبر 1932م، وتوطين البادية، واكتشاف النفط عام 1938م، وتأسيس الوزارات والأنظمة الحديثة، وخدمة الحرمين الشريفين وتأمين الحج.",
+                traits: "العبقرية القيادية، والعفو عند المقدرة، والحزم، والحكمة الدبلوماسية، والكرم، والتواضع الجم مع شعبه."
+            },
+            {
+                id: 11,
+                name: "الملك سعود بن عبدالعزيز",
+                fullName: "جلالة الملك سعود بن عبدالعزيز آل سعود",
+                title: "ثاني ملوك المملكة العربية السعودية",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1373 - 1384 هـ / 1953 - 1964 م",
+                birth: "1319 هـ / 1902 م",
+                death: "1388 هـ / 1969 م",
+                capital: "الرياض",
+                summary: "شهد عهده تأسيس مجلس الوزراء والجامعات والوزارات الأساسية وأول توسعة سعودية كبرى للحرمين الشريفين.",
+                achievements: "تأسيس جامعة الملك سعود (أول جامعة في الجزيرة العربية)، وإنشاء وزارات المعارف والزراعة والتجارة والمواصلات، وإطلاق أول توسعة سعودية للمسجد الحرام والمسجد النبوي، وبناء شبكة الطرق والمدارس.",
+                traits: "الكرم الواسع، والاهتمام البالغ بالتعليم والصحة، ونصرة القضايا العربية والإسلامية."
+            },
+            {
+                id: 12,
+                name: "الملك فيصل بن عبدالعزيز",
+                fullName: "جلالة الملك فيصل بن عبدالعزيز آل سعود",
+                title: "ثالث ملوك المملكة ورائد التضامن الإسلامي",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1384 - 1395 هـ / 1964 - 1975 م",
+                birth: "1324 هـ / 1906 م",
+                death: "1395 هـ / 1975 م",
+                capital: "الرياض",
+                summary: "قاد نهضة اقتصادية وتعليمية كبرى، ودافع بشجاعة عن القضايا العربية والإسلامية، وأسس منظمة التعاون الإسلامي.",
+                achievements: "تأسيس منظمة التعاون الإسلامي، وتطوير خطط التنمية الخمسية، ودعم تعليم الفتاة، وإنشاء التلفزيون السعودي والمطارات والمستشفيات التخصصية، وموقفه التاريخي الخالد في حرب 1973م لنصرة الحقوق العربية.",
+                traits: "الوقار، والزهد، والحنكة الدبلوماسية العالمية، والصلابة في الدفاع عن الحق والسيادة."
+            },
+            {
+                id: 13,
+                name: "الملك خالد بن عبدالعزيز",
+                fullName: "جلالة الملك خالد بن عبدالعزيز آل سعود",
+                title: "رابع ملوك المملكة وملك الخير والرخاء",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1395 - 1402 هـ / 1975 - 1982 م",
+                birth: "1331 هـ / 1913 م",
+                death: "1402 هـ / 1982 م",
+                capital: "الرياض",
+                summary: "اتسم عهده بالرخاء الاقتصادي الواسع، وتأسيس مجلس التعاون الخليجي، وبناء المدن الصناعية والبنية التحتية العملاقة.",
+                achievements: "تأسيس مجلس التعاون لدول الخليج العربية، وإنشاء الهيئة الملكية للجبيل وينبع، وتأسيس جامعات ومستشفيات كبرى، والتوسع الهائل في الإنتاج الزراعي والإسكان والطرق السريعة، وكسوة الكعبة المشرفة بمصنع حديث.",
+                traits: "الطيبة، والتواضع الفطري، وحب الخير للناس، وبساطة التعامل، والوفاء."
+            },
+            {
+                id: 14,
+                name: "الملك فهد بن عبدالعزيز",
+                fullName: "خادم الحرمين الشريفين الملك فهد بن عبدالعزيز آل سعود",
+                title: "خامس ملوك المملكة وأول من اتخذ لقب خادم الحرمين",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1402 - 1426 هـ / 1982 - 2005 م",
+                birth: "1340 هـ / 1921 م",
+                death: "1426 هـ / 2005 م",
+                capital: "الرياض",
+                summary: "أنجز أكبر توسعة تاريخية للحرمين الشريفين، وأصدر النظام الأساسي للحكم، وأسس مجمع الملك فهد لطباعة المصحف.",
+                achievements: "إصدار النظام الأساسي للحكم ونظام مجلس الشورى ونظام المناطق، وتأسيس مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، وأكبر توسعة للحرمين الشريفين، والاهتمام بالتعليم العالي والابتعاث.",
+                traits: "الحزم، والقدرة الاستثنائية على إدارة الأزمات الدولية، والشغف بالتنمية الحديثة وخدمة القرآن الكريم."
+            },
+            {
+                id: 15,
+                name: "الملك عبدالله بن عبدالعزيز",
+                fullName: "خادم الحرمين الشريفين الملك عبدالله بن عبدالعزيز آل سعود",
+                title: "سادس ملوك المملكة وملك الإنسانية",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1426 - 1436 هـ / 2005 - 2015 م",
+                birth: "1343 هـ / 1924 م",
+                death: "1436 هـ / 2015 م",
+                capital: "الرياض",
+                summary: "أطلق برنامج الابتعاث الخارجي، وأسس جامعة الملك عبدالله للعلوم والتقنية، وشهد عهده توسعة تاريخية للمسجد الحرام.",
+                achievements: "إطلاق أكبر برنامج للابتعاث الخارجي في تاريخ المملكة، وتأسيس جامعة كاوست وجامعة الأميرة نورة، والتوسعة السعودية الثالثة للمسجد الحرام، ومشروع قطار الحرمين، ودخول المملكة مجموعة العشرين G20.",
+                traits: "الإنسانية، والصدق، والقرب من المواطنين، والجرأة في الإصلاح الإداري والتنموي."
+            },
+            {
+                id: 16,
+                name: "الملك سلمان بن عبدالعزيز",
+                fullName: "خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود",
+                title: "سابع ملوك المملكة وقائد التحول التاريخي (حفظه الله)",
+                era: "third",
+                eraLabel: "المملكة العربية السعودية",
+                reign: "1436 هـ / 2015 م - حتى اليوم",
+                birth: "1354 هـ / 1935 م",
+                death: "حفظه الله وأطال في عمره",
+                capital: "الرياض",
+                summary: "شهد عهده الميمون إطلاق رؤية السعودية 2030 بقيادة ولي العهد الأمير محمد بن سلمان، وتحقيق قفزات عالمية غير مسبوقة.",
+                achievements: "إطلاق رؤية السعودية 2030 لبناء اقتصاد متنوع ومزدهر، وإعادة هيكلة مؤسسات الدولة ومكافحة الفساد، والمشاريع العملاقة (نيوم، القدية، الدرعية، البحر الأحمر)، واستضافة قمة العشرين G20، ومواصلة التوسعات الكبرى للحرمين الشريفين.",
+                traits: "الحزم والعزم، والموسوعية التاريخية، والانضباط الإداري، والوفاء للماضي مع صناعة المستقبل."
+            }
+        ];
+
+        // 2. قاعدة بيانات الخط الزمني
+        const timelineData = [
+            {
+                year: "1139 هـ / 1727 م",
+                title: "تأسيس الدولة السعودية الأولى (يوم التأسيس)",
+                desc: "تولي الإمام محمد بن سعود إمارة الدرعية ووضع حجر الأساس لدولة عربية راسخة امتدت ثلاثة قرون.",
+                era: "الدولة الأولى"
+            },
+            {
+                year: "1157 هـ / 1744 م",
+                title: "ميثاق الدرعية التاريخي",
+                desc: "اللقاء التاريخي بين الإمام محمد بن سعود والشيخ محمد بن عبدالوهاب لنشر التوحيد وتحقيق الأمن والاستقرار.",
+                era: "الدولة الأولى"
+            },
+            {
+                year: "1233 هـ / 1818 م",
+                title: "انتهاء الدولة السعودية الأولى",
+                desc: "سقوط الدرعية بعد حصار طويل قاوم فيه أهلها ببسالة نادرة دفاعاً عن أرضهم وقيمهم.",
+                era: "الدولة الأولى"
+            },
+            {
+                year: "1240 هـ / 1824 م",
+                title: "تأسيس الدولة السعودية الثانية",
+                desc: "نجاح الإمام تركي بن عبدالله في إعادة تأسيس الدولة واتخاذ مدينة الرياض عاصمة جديدة لها.",
+                era: "الدولة الثانية"
+            },
+            {
+                year: "1309 هـ / 1891 م",
+                title: "نهاية الدولة السعودية الثانية",
+                desc: "انتهاء الدولة الثانية ومغادرة الإمام عبدالرحمن بن فيصل وعائلته، وبداية مرحلة التهيئة للاستعادة.",
+                era: "الدولة الثانية"
+            },
+            {
+                year: "1319 هـ / 1902 م",
+                title: "فتح الرياض وبداية الدولة الثالثة",
+                desc: "استعادة الملك عبدالعزيز بن عبدالرحمن آل سعود لمدينة الرياض فجر الخامس من شوال، لتبدأ ملحمة التوحيد الكبرى.",
+                era: "المملكة العربية السعودية"
+            },
+            {
+                year: "1351 هـ / 1932 م",
+                title: "إعلان توحيد المملكة العربية السعودية",
+                desc: "صدور الأمر الملكي الكريم بتوحيد جميع مناطق البلاد تحت اسم «المملكة العربية السعودية» في 23 سبتمبر.",
+                era: "المملكة العربية السعودية"
+            },
+            {
+                year: "1357 هـ / 1938 م",
+                title: "اكتشاف النفط بكميات تجارية",
+                desc: "تدفق النفط من بئر الدمام رقم 7 (بئر الخير)، ليبدأ تحول اقتصادي وتنموي شامل في المملكة.",
+                era: "المملكة العربية السعودية"
+            },
+            {
+                year: "1412 هـ / 1992 م",
+                title: "إصدار النظام الأساسي للحكم",
+                desc: "في عهد الملك فهد بن عبدالعزيز صدر النظام الأساسي للحكم ونظام مجلس الشورى ونظام المناطق.",
+                era: "المملكة العربية السعودية"
+            },
+            {
+                year: "1437 هـ / 2016 م",
+                title: "إطلاق رؤية السعودية 2030",
+                desc: "في عهد الملك سلمان بن عبدالعزيز وبقيادة ولي العهد الأمير محمد بن سلمان، أُطلقت الرؤية الطموحة لمستقبل مزدهر.",
+                era: "العهد الزاهر"
+            }
+        ];
+
+        // 3. قاعدة بيانات روائع أقوال الملوك والقادة
+        const quotesData = [
+            {
+                quote: "إنا لا نحتاج إلى أصدقاء جدد، ولكن نحتاج إلى الثبات على المبدأ والوفاء للعهود.",
+                author: "الملك عبدالعزيز بن عبدالرحمن آل سعود",
+                context: "مؤسس المملكة العربية السعودية"
+            },
+            {
+                quote: "نحن دعاة سلام، ولكن إذا دُعينا إلى الكفاح في سبيل حقنا وأمتنا فكلنا جنود.",
+                author: "الملك عبدالعزيز بن عبدالرحمن آل سعود",
+                context: "في الثبات والسيادة الوطنية"
+            },
+            {
+                quote: "إننا نأمل أن يكون هذا الشعب السعودي قدوة في التمسك بدينه وأخلاقه ووحدته.",
+                author: "الملك سعود بن عبدالعزيز آل سعود",
+                context: "في خطابات النهضة والتنمية"
+            },
+            {
+                quote: "ماذا نريد من البترول؟ إذا لم نستطع أن نعيش بكرامتنا وحريتنا فلا حاجة لنا به.",
+                author: "الملك فيصل بن عبدالعزيز آل سعود",
+                context: "موقف تاريخي خالد في نصرة الحق"
+            },
+            {
+                quote: "أغلى ما نملك في هذه البلاد هو شبابها المتعلم الواعي المتمسك بقيمه.",
+                author: "الملك خالد بن عبدالعزيز آل سعود",
+                context: "في الاهتمام بالإنسان السعودي"
+            },
+            {
+                quote: "شرف عظيم أن يُسمى الإنسان خادماً للحرمين الشريفين، وهو اللقب الذي أعتز به فوق كل لقب.",
+                author: "الملك فهد بن عبدالعزيز آل سعود",
+                context: "حين اعتمد لقب خادم الحرمين الشريفين"
+            },
+            {
+                quote: "لا تنسوني من دعائكم... أنتم تاج على رأسي، ورضاكم بعد رضا الله هو غايتي.",
+                author: "الملك عبدالله بن عبدالعزيز آل سعود",
+                context: "من كلماته المؤثرة لأبناء شعبه"
+            },
+            {
+                quote: "هدفي الأول أن تكون بلادنا نموذجاً ناجحاً ورائداً في العالم على كافة الأصعدة، وسأعمل معكم على تحقيق ذلك.",
+                author: "الملك سلمان بن عبدالعزيز آل سعود",
+                context: "في مطلع عهده الميمون حفظه الله"
+            }
+        ];
+
+        // 4. بنك أسئلة المسابقة التفاعلية (10 أسئلة)
+        const quizQuestionsBank = [
+            {
+                question: "في أي عام هجري تأسست الدولة السعودية الأولى على يد الإمام محمد بن سعود؟",
+                options: ["1139 هـ", "1157 هـ", "1240 هـ", "1319 هـ"],
+                correct: 0,
+                explanation: "تولى الإمام محمد بن سعود إمارة الدرعية عام 1139 هـ / 1727 م وهو يوم التأسيس."
+            },
+            {
+                question: "ما هي العاصمة التي اتخذها الإمام تركي بن عبدالله للدولة السعودية الثانية؟",
+                options: ["الدرعية", "الرياض", "العيينة", "جدة"],
+                correct: 1,
+                explanation: "اتخذ الإمام تركي بن عبدالله مدينة الرياض عاصمة للدولة السعودية الثانية عام 1240 هـ."
+            },
+            {
+                question: "من هو الإمام الذي بلغت الدولة السعودية الأولى في عهده أقصى اتساع لها وعُرف بـ (الكبير)؟",
+                options: ["الإمام محمد بن سعود", "الإمام عبدالعزيز بن محمد", "الإمام سعود بن عبدالعزيز", "الإمام عبدالله بن سعود"],
+                correct: 2,
+                explanation: "الإمام سعود بن عبدالعزيز (الكبير) ضم الحرمين الشريفين وبلغت الدولة أوج اتساعها في عهده."
+            },
+            {
+                question: "في أي تاريخ هجري تم فتح الرياض على يد الملك عبدالعزيز آل سعود؟",
+                options: ["5 شوال 1319 هـ", "17 جمادى الأولى 1351 هـ", "1 رمضان 1318 هـ", "10 محرم 1320 هـ"],
+                correct: 0,
+                explanation: "استعاد الملك عبدالعزيز الرياض فجر الخامس من شوال عام 1319 هـ / 1902 م."
+            },
+            {
+                question: "في أي عام ميلادي أُعلن توحيد المملكة العربية السعودية؟",
+                options: ["1902 م", "1926 م", "1932 م", "1938 م"],
+                correct: 2,
+                explanation: "أُعلن توحيد المملكة العربية السعودية في 23 سبتمبر 1932 م (1351 هـ)."
+            },
+            {
+                question: "من هو الملك الذي أسس منظمة التعاون الإسلامي؟",
+                options: ["الملك سعود بن عبدالعزيز", "الملك فيصل بن عبدالعزيز", "الملك خالد بن عبدالعزيز", "الملك فهد بن عبدالعزيز"],
+                correct: 1,
+                explanation: "أسس الملك فيصل بن عبدالعزيز منظمة التعاون الإسلامي رائداً للتضامن الإسلامي."
+            },
+            {
+                question: "من هو أول ملوك المملكة العربية السعودية الذي اتخذ لقب «خادم الحرمين الشريفين»؟",
+                options: ["الملك فيصل", "الملك خالد", "الملك فهد", "الملك عبدالله"],
+                correct: 2,
+                explanation: "اعتمد الملك فهد بن عبدالعزيز رحمه الله لقب خادم الحرمين الشريفين عام 1407 هـ."
+            },
+            {
+                question: "في عهد أي ملك تأسست جامعة الملك عبدالله للعلوم والتقنية (كاوست) وبرنامج الابتعاث الكبير؟",
+                options: ["الملك خالد", "الملك فهد", "الملك عبدالله", "الملك سعود"],
+                correct: 2,
+                explanation: "في عهد الملك عبدالله بن عبدالعزيز رحمه الله."
+            },
+            {
+                question: "من هو آخر أئمة الدولة السعودية الثانية ووالد الملك عبدالعزيز؟",
+                options: ["الإمام فيصل بن تركي", "الإمام عبدالله بن فيصل", "الإمام عبدالرحمن بن فيصل", "الإمام تركي بن عبدالله"],
+                correct: 2,
+                explanation: "الإمام عبدالرحمن بن فيصل هو آخر أئمة الدولة السعودية الثانية ووالد الملك المؤسس."
+            },
+            {
+                question: "في عهد أي ملك أُطلقت رؤية السعودية 2030؟",
+                options: ["الملك فهد بن عبدالعزيز", "الملك عبدالله بن عبدالعزيز", "الملك سلمان بن عبدالعزيز", "الملك خالد بن عبدالعزيز"],
+                correct: 2,
+                explanation: "أُطلقت رؤية السعودية 2030 في عهد خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز حفظه الله."
+            }
+        ];
+
+        // متغيرات الحالة
+        let currentRulerFilter = 'all';
+        let activeQuestions = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        // دالة إظهار الإشعار
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // دالة التنقل بين التبويبات
+        function switchTab(tabName) {
+            const sections = ['rulers', 'timeline', 'quotes', 'quiz'];
+            sections.forEach(sec => {
+                document.getElementById(`section-${sec}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${sec}`);
+                btn.classList.remove('bg-saudiDeep', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-inkDark', 'border', 'border-goldRich/25');
+                btn.querySelector('svg').classList.remove('text-goldRich');
+                btn.querySelector('svg').classList.add('text-saudiMid');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-white', 'text-inkDark', 'border', 'border-goldRich/25');
+            activeBtn.classList.add('bg-saudiDeep', 'text-white', 'shadow-md');
+            activeBtn.querySelector('svg').classList.remove('text-saudiMid');
+            activeBtn.querySelector('svg').classList.add('text-goldRich');
+
+            if (tabName === 'quiz' && activeQuestions.length === 0) {
+                initQuiz();
+            }
+        }
+
+        // عرض بطاقات الحكام والملوك
+        function renderRulers() {
+            const grid = document.getElementById('rulers-grid');
+            const query = document.getElementById('search-ruler').value.trim().toLowerCase();
+
+            const filtered = rulersData.filter(r => {
+                const matchEra = currentRulerFilter === 'all' || r.era === currentRulerFilter;
+                const matchSearch =
+                    r.name.toLowerCase().includes(query) ||
+                    r.title.toLowerCase().includes(query) ||
+                    r.eraLabel.toLowerCase().includes(query) ||
+                    r.summary.toLowerCase().includes(query);
+                return matchEra && matchSearch;
+            });
+
+            document.getElementById('stat-rulers').textContent = rulersData.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl heritage-border">
+                        <p class="text-slate-500 font-bold">لم يتم العثور على حاكم أو ملك مطابق لبحثك.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(r => {
+                let badgeColor = "bg-saudiDeep/10 text-saudiDeep";
+                if (r.era === 'first') badgeColor = "bg-amber-100 text-amber-900 border border-amber-300";
+                if (r.era === 'second') badgeColor = "bg-emerald-100 text-emerald-900 border border-emerald-300";
+                if (r.era === 'third') badgeColor = "bg-saudiGreen/15 text-saudiDeep border border-saudiGreen/30";
+
+                return `
+                    <article onclick="openRulerModal(${r.id})" class="bg-white rounded-2xl p-6 heritage-border cursor-pointer transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-1.5 h-full bg-saudiDeep group-hover:bg-goldRich transition-colors"></div>
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">
+                                    ${r.eraLabel}
+                                </span>
+                                <span class="text-xs text-slate-500 font-medium">${r.capital}</span>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-saudiDeep group-hover:text-saudiGreen transition-colors mb-1">
+                                ${r.name}
+                            </h3>
+                            <p class="text-xs font-bold text-goldRich mb-2">${r.title}</p>
+                            <p class="text-xs text-slate-400 mb-3">${r.reign}</p>
+                            <p class="text-slate-600 text-sm leading-relaxed line-clamp-3">
+                                ${r.summary}
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-goldRich/15 flex items-center justify-between text-xs font-bold text-saudiDeep group-hover:text-goldRich transition-colors">
+                            <span>عرض السيرة والمنجزات كاملة</span>
+                            <span class="transform group-hover:-translate-x-1 transition-transform">←</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setRulerFilter(era) {
+            currentRulerFilter = era;
+            ['all', 'first', 'second', 'third'].forEach(key => {
+                const btn = document.getElementById(`filter-ruler-${key}`);
+                if (key === era) {
+                    btn.classList.remove('bg-parchment', 'text-inkDark', 'border', 'border-goldRich/20');
+                    btn.classList.add('bg-saudiDeep', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-saudiDeep', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-parchment', 'text-inkDark', 'border', 'border-goldRich/20');
+                }
+            });
+            renderRulers();
+        }
+
+        function filterRulers() {
+            renderRulers();
+        }
+
+        function openRulerModal(id) {
+            const r = rulersData.find(item => item.id === id);
+            if (!r) return;
+
+            document.getElementById('modal-era-badge').textContent = r.eraLabel;
+            document.getElementById('modal-name').textContent = r.fullName || r.name;
+            document.getElementById('modal-title').textContent = r.title;
+            document.getElementById('modal-birth').textContent = r.birth;
+            document.getElementById('modal-death').textContent = r.death;
+            document.getElementById('modal-reign').textContent = r.reign;
+            document.getElementById('modal-capital').textContent = r.capital;
+            document.getElementById('modal-achievements').textContent = r.achievements;
+            document.getElementById('modal-traits').textContent = r.traits;
+
+            document.getElementById('ruler-modal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function openAddModal() {
+            document.getElementById('add-modal').classList.remove('hidden');
+        }
+
+        function handleAddRuler(e) {
+            e.preventDefault();
+            const eraVal = document.getElementById('new-era').value;
+            const eraMap = {
+                first: 'الدولة السعودية الأولى',
+                second: 'الدولة السعودية الثانية',
+                third: 'المملكة العربية السعودية'
+            };
+
+            const newItem = {
+                id: Date.now(),
+                name: document.getElementById('new-name').value.trim(),
+                fullName: document.getElementById('new-name').value.trim(),
+                title: document.getElementById('new-title').value.trim(),
+                era: eraVal,
+                eraLabel: eraMap[eraVal],
+                reign: document.getElementById('new-reign').value.trim() || "مسيرة حافلة بالعطاء",
+                birth: "مُضاف حديثاً",
+                death: "-",
+                capital: document.getElementById('new-capital').value.trim() || "الرياض",
+                summary: document.getElementById('new-achievements').value.trim(),
+                achievements: document.getElementById('new-achievements').value.trim(),
+                traits: "قيادة رشيدة، ورؤية طموحة."
+            };
+
+            rulersData.push(newItem);
+            closeModal('add-modal');
+            e.target.reset();
+            renderRulers();
+            showToast("تمت إضافة البطاقة الجديدة بنجاح!");
+        }
+
+        // عرض الخط الزمني
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = timelineData.map((item, idx) => {
+                const isEven = idx % 2 === 0;
+                return `
+                    <div class="relative flex flex-col sm:flex-row items-start sm:items-center ${isEven ? 'sm:flex-row-reverse' : ''}">
+                        <!-- النقطة الذهبية -->
+                        <div class="absolute right-2.5 sm:right-1/2 sm:translate-x-1/2 w-4 h-4 rounded-full bg-goldRich border-4 border-parchment shadow-md z-10 mt-2 sm:mt-0"></div>
+
+                        <!-- البطاقة -->
+                        <div class="w-full sm:w-5/12 mr-10 sm:mr-0 ${isEven ? 'sm:pl-8' : 'sm:pr-8'}">
+                            <div class="bg-white p-5 rounded-2xl heritage-border hover:-translate-y-1 transition-transform">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-bold text-xs sm:text-sm text-goldRich">${item.year}</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-saudiDeep/10 text-saudiDeep font-bold">${item.era}</span>
+                                </div>
+                                <h3 class="font-amiri text-xl font-bold text-saudiDeep mb-1.5">${item.title}</h3>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // عرض روائع الأقوال
+        function renderQuotes() {
+            const grid = document.getElementById('quotes-grid');
+            grid.innerHTML = quotesData.map(q => `
+                <div class="bg-white rounded-2xl p-6 heritage-border flex flex-col justify-between">
+                    <div>
+                        <div class="text-goldRich font-amiri text-4xl leading-none mb-2">❝</div>
+                        <p class="font-amiri text-xl sm:text-2xl font-bold text-saudiDeep leading-relaxed mb-4">
+                            ${q.quote}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-goldRich/20 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-sm text-inkDark">${q.author}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${q.context}</div>
+                        </div>
+                        <button onclick="copyQuote('${q.quote.replace(/'/g, "\\'")} — ${q.author}')" class="p-2.5 rounded-xl bg-parchment hover:bg-saudiDeep hover:text-white text-saudiDeep border border-goldRich/30 transition-all shrink-0" title="نسخ المقولة">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyQuote(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("تم نسخ المقولة إلى الحافظة");
+        }
+
+        // منطق المسابقة التفاعلية
+        function initQuiz() {
+            activeQuestions = [...quizQuestionsBank].sort(() => Math.random() - 0.5);
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-body').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = activeQuestions[currentQuizIndex];
+            document.getElementById('quiz-progress-text').textContent = `${currentQuizIndex + 1} / ${activeQuestions.length}`;
+            document.getElementById('quiz-score-text').textContent = quizScore;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            document.getElementById('quiz-options').innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-btn-${idx}" class="quiz-opt-btn w-full text-right p-4 rounded-xl bg-parchment hover:bg-parchmentDark border border-goldRich/30 font-bold text-inkDark transition-all flex items-center justify-between">
+                    <span>${opt}</span>
+                    <span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs"></span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIndex) {
+            const q = activeQuestions[currentQuizIndex];
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'bg-red-50', 'border-red-400', 'text-red-900');
+
+            if (selectedIndex === q.correct) {
+                quizScore++;
+                document.getElementById('quiz-score-text').textContent = quizScore;
+                const chosenBtn = document.getElementById(`opt-btn-${selectedIndex}`);
+                chosenBtn.classList.remove('bg-parchment');
+                chosenBtn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                chosenBtn.querySelector('span:last-child').textContent = '✓';
+
+                feedback.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                feedback.innerHTML = `<strong>إجابة صحيحة! أحسنت.</strong><br>${q.explanation}`;
+            } else {
+                const chosenBtn = document.getElementById(`opt-btn-${selectedIndex}`);
+                chosenBtn.classList.remove('bg-parchment');
+                chosenBtn.classList.add('bg-red-100', 'border-red-500', 'text-red-950');
+                chosenBtn.querySelector('span:last-child').textContent = '✕';
+
+                const correctBtn = document.getElementById(`opt-btn-${q.correct}`);
+                correctBtn.classList.remove('bg-parchment');
+                correctBtn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                correctBtn.querySelector('span:last-child').textContent = '✓';
+
+                feedback.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+                feedback.innerHTML = `<strong>إجابة غير موفقة.</strong><br>${q.explanation}`;
+            }
+
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < activeQuestions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz-body').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('final-score').textContent = `${quizScore} / ${activeQuestions.length}`;
+
+                let msg = "معرفة رائعة ومميزة بتاريخ مملكتنا الغالية!";
+                if (quizScore === activeQuestions.length) {
+                    msg = "علامة كاملة! ما شاء الله، اطلاعك على تاريخ الدول السعودية الثلاث ممتاز جداً.";
+                } else if (quizScore < activeQuestions.length / 2) {
+                    msg = "بداية طيبة، تصفح بطاقات الحكام والخط الزمني وحاول مرة أخرى.";
+                }
+                document.getElementById('quiz-result-message').textContent = msg;
+            }
+        }
+
+        // إظهار زر العودة للأعلى عند التمرير
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        });
+
+        // التهيئة عند تحميل الصفحة
+        window.onload = function() {
+            renderRulers();
+            renderTimeline();
+            renderQuotes();
+        };
+    </script>
+</body>
+</html>
